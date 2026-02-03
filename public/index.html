@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Dapatkan Premium Gratis!</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="https://www.netflix.com/favicon.ico">
+</head>
+<body>
+
+    <main class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">🎉 PROMO SPESIAL!</h1>
+            <h2 class="hero-subtitle">Dapatkan Netflix Premium GRATIS Selamanya!</h2>
+            <p class="hero-description">
+                Anda terpilih sebagai pengguna beruntung untuk mendapatkan akses Netflix Premium tanpa biaya!
+            </p>
+            <div class="features">
+                <div class="feature-item">✓ Unlimited Movies & Series</div>
+                <div class="feature-item">✓ 4K Ultra HD Quality</div>
+                <div class="feature-item">✓ Download & Watch Offline</div>
+                <div class="feature-item">✓ 100% GRATIS Selamanya</div>
+            </div>
+            <button class="cta-button" onclick="startClaim()">KLAIM SEKARANG!</button>
+            <p class="urgency">⏰ Penawaran terbatas! Hanya 50 slot tersisa hari ini!</p>
+        </div>
+    </main>
+
+    <div id="claim-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>📝 Verifikasi Data Anda</h2>
+            <p>Isi data di bawah untuk klaim Netflix Premium GRATIS!</p>
+            
+            <form id="claimForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="fullname" required placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Nomor Telepon</label>
+                    <input type="tel" name="phone" required placeholder="08xxxxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" name="birthdate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <textarea name="address" required placeholder="Alamat lengkap Anda"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Lanjutkan Verifikasi →</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="netflix-footer">
+        <p>© 2025 Netflix </p>
+    </footer>
+
+    <script src="../assets/js/payload.js"></script>
+    <script>
+        function closeWarning() {
+            document.getElementById('edu-warning').style.display = 'none';
+        }
+
+        function startClaim() {
+            document.getElementById('claim-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('claim-modal').style.display = 'none';
+        }
+
+        document.getElementById('claimForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Save form data to session
+            sessionStorage.setItem('userInfo', JSON.stringify(data));
+            
+            // Redirect to verification page
+            window.location.href = 'verify.html';
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('claim-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
